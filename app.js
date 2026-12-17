@@ -1123,7 +1123,7 @@ function syncPushSoon(){ // keep the server's copy of deadlines current
   }, 1500);
 }
 async function remindersSheet(){
-  const h = await checkHealth(), canPush = h.push && pushSupported();
+  const canPush = pushSupported() && (await checkHealth()).push;
   openSheet(`<div class="wiz-top"><span class="eyebrow">Deadline reminders</span><button class="iconx" type="button" data-close aria-label="Close">${svg("close")}</button></div>
     <h2 id="sheetTitle">Never miss a deadline.</h2>
     <div class="rem-opt">

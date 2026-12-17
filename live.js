@@ -91,7 +91,15 @@ async function jhmiNext(){
 
 /* ---------- events ---------- */
 async function events(){
-  return getJSON(`events.json?d=${new Date().toISOString().slice(0, 13)}`, 30 * 6e4);
+  const local = "events.json?d=" + new Date().toISOString().slice(0, 13);
+  // Event-only updates can bypass production deploys. Keep the packaged calendar for outages.
+  if (location.hostname.endsWith(".netlify.app")) {
+    try {
+      const feed = await getJSON("https://raw.githubusercontent.com/sahiljangra12/blue-jay-buddy/main/events.json", 30 * 6e4, 4000);
+      if (Array.isArray(feed?.events) && Number.isFinite(Date.parse(feed.built))) return feed;
+    } catch { /* use the packaged calendar */ }
+  }
+  return getJSON(local, 30 * 6e4);
 }
 
 window.BJB_LIVE = { weather, advice, arrivals, vehicles, jhmiNext, events, ROUTES, WMO };
