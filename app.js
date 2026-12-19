@@ -138,7 +138,7 @@ function relDue(iso){
 async function syncCanvas(quiet = true){
   if (!due.feed || !CANVAS) return;
   try {
-    due.items = await CANVAS.fetchFeed(due.feed); due.last = Date.now(); due.error = ""; saveDue();
+    const source = due.feed, items = await CANVAS.fetchFeed(source); if (due.feed !== source) return; due.items = items; due.last = Date.now(); due.error = ""; saveDue();
     if (!quiet) toast(`Canvas updated · ${upcoming(7).length} due this week`);
   } catch (e) {
     due.error = e.message; saveDue();
@@ -1007,11 +1007,11 @@ function canvasSheet(){
       <div class="sheet-actions"><button class="pill primary" type="submit">${svg("link")}Connect</button>${due.feed ? `<button class="pill ghost" type="button" data-disconnect>Disconnect</button>` : ""}</div>
       <p class="status" id="cvStatus" role="status" aria-live="polite"></p>
     </form>
-    <details class="paste"><summary>Link not working? Upload the calendar file instead</summary>
+    <details class="paste" open><summary>Import a calendar file on this device</summary>
       <p class="note">Open the Calendar Feed link in your browser. It downloads a file ending in <b>.ics</b>. Choose that file here. Re-upload it whenever you want fresh deadlines.</p>
       <label class="drop alt" for="cvFile">${svg("upload",'width="22" height="22"')}<b>Choose the .ics file</b><input id="cvFile" type="file" accept=".ics,text/calendar" class="vh"></label>
     </details>
-    <p class="note">The link is kept only in this browser. To fetch your deadlines it passes once through Blue Jay Buddy's helper, which doesn't store it. <a href="privacy.html">Privacy</a></p>`);
+    <p class="note">Link sync sends the private link to the Blue Jay Buddy helper on each refresh. File import stays in this browser and replaces link sync. <a href="privacy.html">Privacy</a></p>`);
 }
 function dueSheet(){
   const d = new Date(Date.now() + 864e5); d.setHours(23, 59, 0, 0);
@@ -1053,7 +1053,7 @@ document.addEventListener("change", async e => {
   if (e.target.id === "impFile" || e.target.id === "impCam"){ const f = e.target.files?.[0]; if (f) importFile(f); }
   if (e.target.id === "cvFile"){
     const f = e.target.files?.[0]; if (!f) return;
-    try { const items = CANVAS.parseICS(await f.text()); Object.assign(due, { items, last: Date.now(), error: "" }); saveDue(); closeSheet(); toast(`${items.filter(i => i.assignment).length} assignments added`); render(true); }
+    try { const items = CANVAS.parseICS(await f.text()); Object.assign(due, { feed: "", items, last: Date.now(), error: "" }); saveDue(); closeSheet(); toast(`${items.filter(i => i.assignment).length} assignments added`); render(true); }
     catch (err) { $("#cvStatus").textContent = err.message; }
   }
 });
@@ -1316,6 +1316,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 if (due.feed && Date.now() - due.last > 30 * 6e4) syncCanvas(true);
 // Privacy-friendly usage count: one anonymous ping per browser per day. Nothing about the person is sent.
 (() => {
+  if (location.hostname.endsWith(".github.io")) return;
   const today = new Date().toISOString().slice(0, 10);
   if (store.get("bjb-ping", "") === today || !CANVAS || navigator.doNotTrack === "1") return;
   store.set("bjb-ping", today);

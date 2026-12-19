@@ -35,7 +35,7 @@ function parseICS(ics){
 function checkFeed(link){
   let u;
   try { u = new URL(link.trim()); } catch { throw new Error("Paste the whole link. It starts with https://canvas.jhu.edu/feeds/calendars/"); }
-  if (!/^(canvas\.jhu\.edu|[\w-]+\.instructure\.com)$/i.test(u.hostname) || !u.pathname.startsWith("/feeds/calendars/"))
+  if (u.protocol !== "https:" || u.username || u.password || u.port || !/^(canvas\.jhu\.edu|[\w-]+\.instructure\.com)$/i.test(u.hostname) || !u.pathname.startsWith("/feeds/calendars/"))
     throw new Error("That isn't a Canvas Calendar Feed link. It should start with https://canvas.jhu.edu/feeds/calendars/");
   return u.href;
 }
@@ -44,7 +44,7 @@ async function fetchFeed(link){
   const feed = checkFeed(link);
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
   try {
-    const r = await fetch(`${API}/api/ics?url=${encodeURIComponent(feed)}`, { signal: ctl.signal });
+    const r = await fetch(`${API}/api/ics`, { method:"POST", body:feed, credentials:"omit", referrerPolicy:"no-referrer", cache:"no-store", signal:ctl.signal });
     const body = await r.text();
     if (!r.ok) { let msg = ""; try { msg = JSON.parse(body).error; } catch {} throw new Error(msg || `Canvas couldn't be reached (${r.status}).`); }
     return parseICS(body);
