@@ -1,0 +1,40 @@
+name: Deploy the Green Jays helper
+
+# Run by hand. Uploads this repository to the Netlify project blue-jay-buddy, which runs the Canvas calendar
+# helper and the deadline reminders for Green Jays, then checks that it answers.
+# The address is a one-time link from Netlify that expires and can only start a build of this one project.
+# It is read from the run's event data and masked, so it never appears in a log.
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "One-time Netlify upload address (leave empty to only check the live helper)"
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency: deploy-helper
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload to Netlify and build
+        run: |
+          UPLOAD=$(jq -r '.inputs.upload // ""' "$GITHUB_EVENT_PATH")
+          if [ -z "$UPLOAD" ]; then echo "No upload address given, so nothing is deployed."; exit 0; fi
+          echo "::add-mask::$UPLOAD"
+          echo "::add-mask::${UPLOAD##*/}"
+          mkdir -p "$RUNNER_TEMP/upload" && rsync -a --exclude node_modules --exclude .git ./ "$RUNNER_TEMP/upload/" && cd "$RUNNER_TEMP/upload"
+          npx -y @netlify/mcp@1.22.1 --site-id bcc66524-c655-40d3-af6b-75286b13f99b --proxy-path "$UPLOAD"
+      - name: Check the live helper
+        run: |
+          H=https://blue-jay-buddy.netlify.app; O="Origin: https://sahiljangra12.github.io"
+          curl -fsS -H "$O" $H/api/health | jq -e '.push == true'
+          curl -sS -D - -o /dev/null -H "$O" $H/api/health | grep -i "access-control-allow-origin: https://sahiljangra12.github.io"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' -H "$O" -X POST --data 'https://example.com/x' $H/api/ics)" = 400
+          curl -sS -H "$O" -X POST --data 'https://canvas.jhu.edu/feeds/calendars/not-a-real-feed.ics' $H/api/ics
