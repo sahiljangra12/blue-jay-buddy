@@ -38,3 +38,10 @@ jobs:
           curl -sS -D - -o /dev/null -H "$O" $H/api/health | grep -i "access-control-allow-origin: https://sahiljangra12.github.io"
           test "$(curl -sS -o /dev/null -w '%{http_code}' -H "$O" -X POST --data 'https://example.com/x' $H/api/ics)" = 400
           curl -sS -H "$O" -X POST --data 'https://canvas.jhu.edu/feeds/calendars/not-a-real-feed.ics' $H/api/ics
+      - name: How Canvas answers a made-up feed (404 is normal, 403 means it refuses the request)
+        if: always()
+        run: |
+          F=https://canvas.jhu.edu/feeds/calendars/not-a-real-feed.ics
+          for UA in "" "node" "GreenJays/1.0 (+https://sahiljangra12.github.io/jhu-sustainability-app/)"; do
+            echo "user agent '$UA': $(curl -sS -o /tmp/b -w '%{http_code}' -A "$UA" -H 'accept: text/calendar' $F) $(head -c 160 /tmp/b | tr '\n' ' ')"
+          done
