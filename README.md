@@ -1,3 +1,13 @@
+# Blue Jay Buddy → Green Jays
+
+**Blue Jay Buddy is now part of [Green Jays](https://sahiljangra12.github.io/jhu-sustainability-app/), one app for Johns Hopkins campus life and sustainability.** Code: [jhu-sustainability-app](https://github.com/sahiljangra12/jhu-sustainability-app).
+
+- The old address redirects to the same section in Green Jays, and classes and deadlines saved in the browser carry over.
+- This repository still runs the Netlify server helpers that Green Jays uses (Canvas calendar feed and deadline reminders, in `netlify/functions/`). Keep the Netlify site online.
+- The rest of the code is kept for history. The original README follows.
+
+---
+
 # Blue Jay Buddy
 
 A no-login student hub for Johns Hopkins University's Homewood campus. Open it and the first screen answers "what do I need right now?": your next class, what's due, what's open, and the one thing that matters at this time of day.

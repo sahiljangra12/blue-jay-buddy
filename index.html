@@ -1,111 +1,55 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blue Jay Buddy</title>
-<meta name="description" content="Your Johns Hopkins Homewood life in one place: classes, shuttles, food, buildings, safety and step-by-step guides. No login.">
-<meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.webmanifest">
+<title>Blue Jay Buddy is now Green Jays</title>
+<meta name="description" content="Blue Jay Buddy is now part of Green Jays, the Johns Hopkins campus app: classes, shuttles, food, safety, guides and sustainability.">
+<meta name="theme-color" content="#06080c">
+<link rel="canonical" href="https://sahiljangra12.github.io/jhu-sustainability-app/">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="Blue Jay Buddy">
-<meta property="og:description" content="Classes, shuttles, food, buildings, safety and guides for JHU Homewood. No login.">
-<meta property="og:image" content="https://sahiljangra12.github.io/blue-jay-buddy/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=22">
-<style id="cls-audit">main#main{min-height:100vh;min-height:100svh}</style></head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="gnav" id="gnav">
-  <div class="gnav-inner">
-    <a class="brand" href="#" data-tab="home" aria-label="Blue Jay Buddy home"><img class="brand-logo" src="assets/logo-dark.png" srcset="assets/logo-dark.png 1x, assets/logo-dark@2x.png 2x" alt="Blue Jay Buddy" width="110" height="38"></a>
-    <nav class="gnav-links" aria-label="Main">
-      <button type="button" data-tab="home">Today</button>
-      <button type="button" data-tab="academics">Classes</button>
-      <button type="button" data-tab="move">Get around</button>
-      <button type="button" data-tab="food">Food</button>
-      <button type="button" data-tab="fun">Events</button>
-      <button type="button" data-tab="safety">Safety</button>
-      <button type="button" data-tab="guides">Guides</button>
-    </nav>
-    <div class="gnav-right">
-      <button class="gicon" id="searchBtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg></button>
-      <button class="gicon" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></button>
-      <button class="gpill" id="navPlanBtn" type="button" data-wizard>Make it mine</button>
-    </div>
-  </div>
-</header>
-
-<section class="hero" id="top">
-  <figure class="hero-photo" id="heroShow" aria-roledescription="slideshow" aria-label="Campus photos">
-    <img class="slide on" id="heroImg" src="assets/photos/gilman-1600.webp" srcset="assets/photos/gilman-800.webp 800w, assets/photos/gilman-1600.webp 1600w" sizes="100vw" alt="Gilman Hall" fetchpriority="high" decoding="async">
-    <figcaption class="hero-cap"><span id="heroPlace"></span><span id="heroCredit" class="credit"></span></figcaption>
-    <button class="show-btn" id="showBtn" type="button" aria-label="Pause the slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-  </figure>
-  <div class="hero-inner">
-    <p class="hero-eyebrow" id="greet">Hello, Blue Jay</p>
-    <h1 class="hero-title" id="heroTitle">Hopkins, made simple.</h1>
-    <p class="hero-sub" id="heroSub">Classes, deadlines, shuttles, food and safety in one place. No login.</p>
-    <div class="search" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg>
-      <input id="q" type="search" placeholder="Search: lost ID, shuttle, printing, therapy" aria-label="Search Blue Jay Buddy" autocomplete="off" enterkeyhint="search">
-      <kbd aria-hidden="true">/</kbd>
-    </div>
-    <div class="hero-buttons">
-      <button class="pill primary" id="planBtn" type="button" data-wizard></button>
-      <button class="pill link" type="button" data-tab="guides">All guides</button>
-      <a class="pill link" href="https://apply.jhu.edu/tours-and-events/" target="_blank" rel="noopener">360° virtual tour</a>
-    </div>
-    <div class="quick" id="quick" aria-label="Quick actions"></div>
-  </div>
-</section>
-
-<nav class="tabs" aria-label="Sections">
-  <div class="tabs-inner" id="tabs" role="tablist"></div>
-</nav>
-
-<main id="main" class="wrap" tabindex="-1"></main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <div class="foot-brand"><img class="foot-logo" src="assets/logo-dark@2x.png" alt="Blue Jay Buddy" width="220" height="77"><p>An independent student project. Not an official Johns Hopkins University website.</p></div>
-    <p>Hours and schedules change, so every link goes to the official page. Your plan, classes and favorites stay in your own browser.</p>
-    <details class="credits"><summary>Photo credits</summary><ul id="credits"></ul></details>
-    <p class="foot-links"><a href="privacy.html">Privacy</a><a href="stats.html">Usage</a><a href="mailto:sfnu1@jh.edu?subject=Blue%20Jay%20Buddy%20feedback" data-feedback>Feedback</a><button class="linkbtn" type="button" data-settings>Settings</button></p>
-  </div>
-</footer>
-
-<nav class="bottombar" aria-label="Shortcuts">
-  <button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>Today</span></button>
-  <button type="button" data-go="academics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg><span>Classes</span></button>
-  <button type="button" data-go="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /></svg><span>Shuttles</span></button>
-  <button type="button" data-go="fun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></svg><span>Events</span></button>
-  <button type="button" data-go="more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></svg><span>More</span></button>
-</nav>
-
-<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
-  <div class="sheet-grab" aria-hidden="true"></div>
-  <div id="sheetBody" class="sheet-body"></div>
-</dialog>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="data.js?v=22"></script>
-<script src="guides.js?v=22"></script>
-<script src="photos.js?v=22"></script>
-<script src="hours.js?v=22"></script>
-<script src="canvas.js?v=22"></script>
-<script src="import.js?v=22"></script>
-<script src="live.js?v=22"></script>
-<script src="app.js?v=22"></script>
-<script src="tools.js?v=22"></script>
-<script src="motion.js?v=22"></script>
-<script src="near.js?v=22"></script>
-<script src="https://sahiljangra12.github.io/assets/lab/lab-bar.js" defer></script></body>
+<script>
+// Blue Jay Buddy moved into Green Jays. Old section links open the same section there.
+// On github.io both apps share the browser's storage, so saved classes and deadlines are already there.
+// On the Netlify copy they are not, so anyone with saved data is offered a backup file first.
+(function () {
+  var NEW = "https://sahiljangra12.github.io/jhu-sustainability-app/";
+  var MAP = { academics: "classes", move: "shuttles", food: "food", fun: "whatson", health: "health", services: "services", map: "places", safety: "safety", guides: "howto" };
+  var to = NEW + "#" + (MAP[location.hash.slice(1)] || "campus");
+  window.NEW_HOME = to;
+  var saved = false;
+  if (!/github\.io$/.test(location.hostname)) try { saved = !!(localStorage.getItem("bjb-classes") || localStorage.getItem("bjb-due") || localStorage.getItem("bjb-profile")); } catch (e) {}
+  if (saved) document.documentElement.className = "saved"; else location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://sahiljangra12.github.io/jhu-sustainability-app/#campus"></noscript>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(80% 50% at 50% 0,#12301f,#06080c 70%) #06080c;color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:440px;padding:28px;text-align:center}
+h1{margin:0 0 10px;font-size:30px;line-height:1.1;letter-spacing:-.025em}
+p{margin:0 0 18px;color:rgba(235,235,245,.8)}
+a,button{display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:15px 20px;border:0;border-radius:999px;font:600 16.5px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+a{background:#30d158;color:#04210f}button{background:rgba(255,255,255,.14);color:#fff}
+.keep{display:none}.saved .keep{display:block}
+</style>
+</head>
+<body><main>
+<h1>Blue Jay Buddy is now Green Jays</h1>
+<p>Classes, shuttles, food, safety and guides are all there, together with campus sustainability.</p>
+<p class="keep">You have classes or deadlines saved here. Download them first, then in Green Jays open Settings → Backup and restore.</p>
+<button class="keep" id="save" type="button">1. Download my saved data</button>
+<a id="open" href="https://sahiljangra12.github.io/jhu-sustainability-app/#campus">Open Green Jays</a>
+</main>
+<script>
+document.getElementById("open").href = window.NEW_HOME;
+document.getElementById("save").addEventListener("click", function () {
+  var data = {};
+  for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("bjb-") === 0 && k !== "bjb-push") data[k] = localStorage.getItem(k); }
+  try { var d = JSON.parse(data["bjb-due"]); d.feed = ""; data["bjb-due"] = JSON.stringify(d); } catch (e) {} // the private Canvas link is left out
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "blue-jay-buddy", v: 1, data: data })], { type: "application/json" }));
+  a.download = "blue-jay-buddy-backup.json"; document.body.appendChild(a); a.click(); a.remove();
+});
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+</script>
+</body>
 </html>
