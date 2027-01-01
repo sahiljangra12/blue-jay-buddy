@@ -33,7 +33,7 @@ jobs:
           npx -y @netlify/mcp@1.22.1 --site-id bcc66524-c655-40d3-af6b-75286b13f99b --proxy-path "$UPLOAD"
       - name: Check the live helper
         run: |
-          H=https://blue-jay-buddy.netlify.app; O="Origin: https://sahiljangra12.github.io"
+          H=https://blue-jay-buddy.netlify.app; O="Origin: https://sustainability.sahillab.com"
           curl -fsS -H "$O" $H/api/health | jq -e '.push == true'
-          curl -sS -D - -o /dev/null -H "$O" $H/api/health | grep -i "access-control-allow-origin: https://sahiljangra12.github.io"
+          curl -sS -D - -o /dev/null -H "$O" $H/api/health | grep -i "access-control-allow-origin: https://sustainability.sahillab.com"
           test "$(curl -sS -o /dev/null -w '%{http_code}' -H "$O" -X POST --data 'https://example.com/x' $H/api/ics)" = 400
