@@ -1,6 +1,7 @@
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import webpush from "web-push";
+import { isPushEndpoint } from "../lib/push-endpoint.mts";
 
 // Every 15 minutes: send a reminder 24 hours and 2 hours before each saved deadline.
 export default async () => {
@@ -13,6 +14,7 @@ export default async () => {
   for (const { key } of blobs) {
     const rec: any = await store.get(key, { type: "json" });
     if (!rec?.sub) continue;
+    if (!isPushEndpoint(rec.sub.endpoint)) { await store.delete(key); continue; }   // saved before addresses were checked
     const sent = new Set<string>(rec.sent || []);
     let changed = false, gone = false;
     for (const i of rec.items) {
