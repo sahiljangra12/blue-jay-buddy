@@ -1,6 +1,6 @@
-// Shared CORS helper: the site is served from both GitHub Pages and Netlify,
-// and the GitHub Pages copy calls these functions on the Netlify domain.
-const ALLOWED = ["https://sahiljangra12.github.io", "https://blue-jay-buddy.netlify.app"];
+// Shared CORS helper. Green Jays (sustainability.sahillab.com) calls these functions on the Netlify domain.
+// The other addresses are where the app used to live, or the Netlify copy itself.
+const ALLOWED = ["https://sustainability.sahillab.com", "https://sahillab.com", "https://sahiljangra12.github.io", "https://blue-jay-buddy.netlify.app"];
 export const cors = (req: Request): Record<string, string> => {
   const o = req.headers.get("origin") || "";
   const ok = ALLOWED.includes(o) || /^https:\/\/[\w-]+--blue-jay-buddy\.netlify\.app$/.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o);

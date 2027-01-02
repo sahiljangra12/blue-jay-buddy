@@ -19,4 +19,4 @@ export default async (req: Request) => {
   return json(req, { days, total: days.reduce((s, d) => s + d.visitors, 0) });
 };
 
-export const config: Config = { path: "/api/stats", method: "GET" };
+export const config: Config = { path: "/api/stats", method: "GET", rateLimit: { action: "rate_limit", aggregateBy: ["ip", "domain"], windowSize: 60, windowLimit: 30 } };
